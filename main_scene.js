@@ -25,6 +25,7 @@ phina.define('MainScene', {
         this.currentDropCells = null;
         this.isClearing = false;
         this.isGameOver = false;
+        this.isConfigOpen = false;
 
         // 1. ヘッダーUI（タイトル・スコア）を描画
         this.createHeader();
@@ -116,6 +117,32 @@ phina.define('MainScene', {
             fill: GameConfig.COLORS.TEXT_MAIN,
         }).addChildTo(headerGroup)
             .setPosition(370, 38);
+
+        // 右上コンフィグ（歯車）ボタン
+        var configBtn = RectangleShape({
+            width: 36,
+            height: 36,
+            fill: '#fff9eb',
+            stroke: GameConfig.COLORS.BOARD_STROKE,
+            strokeWidth: 2,
+            cornerRadius: 10,
+            shadow: 'rgba(0,0,0,0.08)',
+            shadowBlur: 4,
+        }).addChildTo(headerGroup)
+            .setPosition(464, 28);
+
+        Label({
+            text: '⚙️',
+            fontSize: 18,
+        }).addChildTo(configBtn);
+
+        configBtn.setInteractive(true);
+        var self = this;
+        configBtn.on('pointstart', function () {
+            if (self.isGameOver || self.isClearing || self.isConfigOpen || self.draggingPiece) return;
+            MySoundManager.playSE("SE-ok_button");
+            self.showConfigModal();
+        });
     },
 
     // デバッグ用: 最下行を1列埋めて即座に成仏をテスト
@@ -597,6 +624,346 @@ phina.define('MainScene', {
         });
     },
 
+    // コンフィグモーダルの描画
+    showConfigModal: function () {
+        this.isConfigOpen = true;
+        var modal = DisplayElement().addChildTo(this.modalLayer);
+
+        // 背景オーバーレイ
+        var overlay = RectangleShape({
+            width: GameConfig.SCREEN_WIDTH,
+            height: GameConfig.SCREEN_HEIGHT,
+            fill: 'rgba(0, 0, 0, 0.55)',
+        }).addChildTo(modal)
+            .setPosition(GameConfig.SCREEN_WIDTH / 2, GameConfig.SCREEN_HEIGHT / 2);
+        overlay.setInteractive(true);
+
+        // ダイアログベース枠
+        var dialog = RectangleShape({
+            width: 340,
+            height: 360,
+            fill: '#ffffff',
+            stroke: '#d8b982',
+            strokeWidth: 4,
+            cornerRadius: 18,
+            shadow: 'rgba(0, 0, 0, 0.3)',
+            shadowBlur: 16,
+        }).addChildTo(modal)
+            .setPosition(GameConfig.SCREEN_WIDTH / 2, GameConfig.SCREEN_HEIGHT / 2);
+
+        dialog.scaleX = 0.7;
+        dialog.scaleY = 0.7;
+        dialog.alpha = 0;
+        dialog.tweener
+            .clear()
+            .to({ scaleX: 1.0, scaleY: 1.0, alpha: 1.0 }, 200, 'easeOutBack')
+            .play();
+
+        // タイトル
+        Label({
+            text: '⚙️ コンフィグ',
+            fontSize: 20,
+            fontWeight: 'bold',
+            fill: '#5c4838',
+        }).addChildTo(dialog)
+            .setPosition(0, -142);
+
+        // BGM音量スライドバー
+        this.createVolumeSlider(
+            modal, dialog, -84, 'BGM音量',
+            MySoundManager.bgm_volume,
+            function (val) {
+                MySoundManager.setBGMVolume(val);
+            }
+        );
+
+        // SE音量スライドバー
+        this.createVolumeSlider(
+            modal, dialog, -26, 'SE音量',
+            MySoundManager.se_volume,
+            function (val) {
+                MySoundManager.setSEVolume(val);
+            },
+            function () {
+                MySoundManager.playSE("SE-ok_button");
+            }
+        );
+
+        var self = this;
+
+        // リスタートボタン
+        var restartBtn = RectangleShape({
+            width: 220,
+            height: 40,
+            fill: '#e67332',
+            stroke: '#c85a1c',
+            strokeWidth: 2,
+            cornerRadius: 20,
+        }).addChildTo(dialog)
+            .setPosition(0, 40);
+
+        Label({
+            text: 'リスタート',
+            fontSize: 15,
+            fontWeight: 'bold',
+            fill: '#ffffff',
+        }).addChildTo(restartBtn);
+
+        restartBtn.setInteractive(true);
+        restartBtn.on('pointstart', function () {
+            MySoundManager.playSE("SE-ok_button");
+            self.showConfirmDialog('最初からやり直しますか？', function () {
+                modal.remove();
+                self.isConfigOpen = false;
+                self.restartGame();
+                MySoundManager.playBGMFromHead("BGM-game");
+            });
+        });
+
+        // 難易度選択へ戻るボタン
+        var diffBtn = RectangleShape({
+            width: 220,
+            height: 40,
+            fill: '#8e796c',
+            stroke: '#5c4838',
+            strokeWidth: 2,
+            cornerRadius: 20,
+        }).addChildTo(dialog)
+            .setPosition(0, 90);
+
+        Label({
+            text: '難易度選択へ戻る',
+            fontSize: 15,
+            fontWeight: 'bold',
+            fill: '#ffffff',
+        }).addChildTo(diffBtn);
+
+        diffBtn.setInteractive(true);
+        diffBtn.on('pointstart', function () {
+            MySoundManager.playSE("SE-ok_button");
+            self.showConfirmDialog('難易度選択へ戻りますか？', function () {
+                modal.remove();
+                self.isConfigOpen = false;
+                MySoundManager.stopBGM();
+                self.exit('difficulty');
+            });
+        });
+
+        // 閉じるボタン
+        var closeBtn = RectangleShape({
+            width: 150,
+            height: 36,
+            fill: '#51cf66',
+            stroke: '#2b8a3e',
+            strokeWidth: 2,
+            cornerRadius: 18,
+        }).addChildTo(dialog)
+            .setPosition(0, 144);
+
+        Label({
+            text: 'とじる',
+            fontSize: 15,
+            fontWeight: 'bold',
+            fill: '#ffffff',
+        }).addChildTo(closeBtn);
+
+        closeBtn.setInteractive(true);
+        closeBtn.on('pointstart', function () {
+            MySoundManager.playSE("SE-ok_button");
+            modal.remove();
+            self.isConfigOpen = false;
+        });
+    },
+
+    // 音量調整スライドバーの生成ヘルパー
+    createVolumeSlider: function (modal, parent, y, labelText, initialValue, onChange, onRelease) {
+        var group = DisplayElement().addChildTo(parent).setPosition(0, y);
+
+        Label({
+            text: labelText,
+            fontSize: 14,
+            fontWeight: 'bold',
+            fill: '#5c4838',
+        }).addChildTo(group)
+            .setOrigin(0, 0.5)
+            .setPosition(-135, -14);
+
+        var percentLabel = Label({
+            text: Math.round(initialValue * 100) + '%',
+            fontSize: 13,
+            fontWeight: 'bold',
+            fill: '#e67332',
+        }).addChildTo(group)
+            .setOrigin(1, 0.5)
+            .setPosition(135, -14);
+
+        var trackW = 250;
+        var trackLeft = -trackW / 2;
+
+        // スライダー背景トラック
+        RectangleShape({
+            width: trackW,
+            height: 10,
+            fill: '#ead4af',
+            stroke: '#d8b982',
+            strokeWidth: 1,
+            cornerRadius: 5,
+        }).addChildTo(group)
+            .setPosition(0, 10);
+
+        // アクティブバー
+        var fillBar = RectangleShape({
+            width: Math.max(1, trackW * initialValue),
+            height: 10,
+            fill: '#e67332',
+            stroke: null,
+            cornerRadius: 5,
+        }).addChildTo(group)
+            .setOrigin(0, 0.5)
+            .setPosition(trackLeft, 10);
+
+        // つまみ
+        var knob = CircleShape({
+            radius: 12,
+            fill: '#ffffff',
+            stroke: '#e67332',
+            strokeWidth: 3,
+            shadow: 'rgba(0,0,0,0.2)',
+            shadowBlur: 4,
+        }).addChildTo(group)
+            .setPosition(trackLeft + trackW * initialValue, 10);
+
+        // 当たり判定用エリア
+        var hitArea = RectangleShape({
+            width: trackW + 24,
+            height: 32,
+            fill: 'rgba(0,0,0,0)',
+            stroke: null,
+        }).addChildTo(group)
+            .setPosition(0, 10);
+
+        var updateFromPointer = function (e) {
+            var centerGlobalX = GameConfig.SCREEN_WIDTH / 2;
+            var localX = e.pointer.x - centerGlobalX;
+            var ratio = (localX - trackLeft) / trackW;
+            ratio = Math.max(0, Math.min(1, ratio));
+
+            knob.x = trackLeft + trackW * ratio;
+            fillBar.width = Math.max(1, trackW * ratio);
+            percentLabel.text = Math.round(ratio * 100) + '%';
+
+            if (onChange) onChange(ratio);
+        };
+
+        var isSliding = false;
+        hitArea.setInteractive(true);
+        hitArea.on('pointstart', function (e) {
+            isSliding = true;
+            updateFromPointer(e);
+        });
+
+        var self = this;
+        var onMove = function (e) {
+            if (!modal.parent) return;
+            if (isSliding) updateFromPointer(e);
+        };
+        var onEnd = function () {
+            if (!modal.parent) return;
+            if (isSliding) {
+                isSliding = false;
+                if (onRelease) onRelease();
+            }
+        };
+        this.on('pointmove', onMove);
+        this.on('pointend', onEnd);
+        modal.on('removed', function () {
+            self.off('pointmove', onMove);
+            self.off('pointend', onEnd);
+        });
+    },
+
+    // 確認ダイアログの表示
+    showConfirmDialog: function (message, onYes) {
+        var confirmModal = DisplayElement().addChildTo(this.modalLayer);
+
+        var overlay = RectangleShape({
+            width: GameConfig.SCREEN_WIDTH,
+            height: GameConfig.SCREEN_HEIGHT,
+            fill: 'rgba(0, 0, 0, 0.5)',
+        }).addChildTo(confirmModal)
+            .setPosition(GameConfig.SCREEN_WIDTH / 2, GameConfig.SCREEN_HEIGHT / 2);
+        overlay.setInteractive(true);
+
+        var box = RectangleShape({
+            width: 300,
+            height: 170,
+            fill: '#ffffff',
+            stroke: '#d8b982',
+            strokeWidth: 4,
+            cornerRadius: 16,
+            shadow: 'rgba(0,0,0,0.3)',
+            shadowBlur: 12,
+        }).addChildTo(confirmModal)
+            .setPosition(GameConfig.SCREEN_WIDTH / 2, GameConfig.SCREEN_HEIGHT / 2);
+
+        Label({
+            text: message,
+            fontSize: 16,
+            fontWeight: 'bold',
+            fill: '#5c4838',
+        }).addChildTo(box)
+            .setPosition(0, -28);
+
+        // 「はい」ボタン
+        var yesBtn = RectangleShape({
+            width: 105,
+            height: 40,
+            fill: '#e67332',
+            stroke: '#c85a1c',
+            strokeWidth: 2,
+            cornerRadius: 20,
+        }).addChildTo(box)
+            .setPosition(-60, 36);
+
+        Label({
+            text: 'はい',
+            fontSize: 15,
+            fontWeight: 'bold',
+            fill: '#ffffff',
+        }).addChildTo(yesBtn);
+
+        yesBtn.setInteractive(true);
+        yesBtn.on('pointstart', function () {
+            MySoundManager.playSE("SE-ok_button");
+            confirmModal.remove();
+            if (onYes) onYes();
+        });
+
+        // 「いいえ」ボタン
+        var noBtn = RectangleShape({
+            width: 105,
+            height: 40,
+            fill: '#8e796c',
+            stroke: '#5c4838',
+            strokeWidth: 2,
+            cornerRadius: 20,
+        }).addChildTo(box)
+            .setPosition(60, 36);
+
+        Label({
+            text: 'いいえ',
+            fontSize: 15,
+            fontWeight: 'bold',
+            fill: '#ffffff',
+        }).addChildTo(noBtn);
+
+        noBtn.setInteractive(true);
+        noBtn.on('pointstart', function () {
+            MySoundManager.playSE("SE-ok_button");
+            confirmModal.remove();
+        });
+    },
+
     // ゲームのリスタート（リトライ）
     restartGame: function () {
         console.log("【リスタート】ゲームを初期状態に戻します");
@@ -775,7 +1142,7 @@ phina.define('MainScene', {
 
     // ピースのドラッグ開始処理 (Piece の pointstart から呼び出される)
     startDragPiece: function (piece, event) {
-        if (this.draggingPiece || this.isClearing || this.isGameOver) return;
+        if (this.draggingPiece || this.isClearing || this.isGameOver || this.isConfigOpen) return;
 
         this.draggingPiece = piece;
         this.currentDropCells = null;
