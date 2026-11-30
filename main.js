@@ -57,6 +57,7 @@ const SOUNDS = {
     "SE-gameover": "se/gameover.mp3",
     "SE-ok_button": "se/ok_button.mp3",
     // BGM
+    "BGM-difficulty": "bgm/difficulty.mp3",
     "BGM-game": "bgm/game.mp3"
 };
 

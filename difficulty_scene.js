@@ -71,5 +71,7 @@ phina.define('DifficultyScene', {
                 self.exit({ difficulty: diff });
             });
         });
+
+        MySoundManager.playBGM("BGM-difficulty");
     }
 });

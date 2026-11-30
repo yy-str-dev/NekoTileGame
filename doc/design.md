@@ -310,7 +310,6 @@ flowchart TD
 |:-|:-|:-|
 | BGM-difficulty | difficulty.mp3 | 難易度選択 |
 | BGM-game | game.mp3 | パズル中 |
-| BGM-gameover | gameover.mp3 | リザルト |
 
 ---
 
