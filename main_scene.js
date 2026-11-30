@@ -271,9 +271,9 @@ phina.define('MainScene', {
         }).addChildTo(this.missionPanel)
             .setPosition(0, -128);
 
-        // 達成数表示
-        this.missionClearedLabel = Label({
-            text: '達成数: 0',
+        // レベル表示
+        this.missionLevelLabel = Label({
+            text: 'レベル: ' + this.missionManager.getLevel(),
             fontSize: 12,
             fontWeight: 'bold',
             fill: GameConfig.COLORS.TEXT_SUB,
@@ -354,7 +354,7 @@ phina.define('MainScene', {
         var m = this.missionManager.currentMission;
         if (!m) return;
 
-        this.missionClearedLabel.text = '達成数: ' + this.missionManager.clearedCount;
+        this.missionLevelLabel.text = 'レベル: ' + this.missionManager.getLevel();
         this.missionTitleLabel.text = m.title;
 
         // アイコンコンテナをクリア
