@@ -390,6 +390,7 @@ phina.define('MissionManager', {
         this.startLevel = (startLevel !== undefined) ? startLevel : 0;
         this.level = this.startLevel;
         this.clearedCount = 0;
+        this.consecutiveFailCount = 0;
         this.currentMission = null;
         this.progress = 0;
         this.remainingTurns = 0;
@@ -404,6 +405,7 @@ phina.define('MissionManager', {
         }
         this.level = this.startLevel;
         this.clearedCount = 0;
+        this.consecutiveFailCount = 0;
         this.currentMission = null;
         this.nextMission();
     },
@@ -456,6 +458,7 @@ phina.define('MissionManager', {
         // 達成チェック
         if (this.progress >= m.target) {
             this.clearedCount++;
+            this.consecutiveFailCount = 0; // クリアで連続失敗ペナルティをリセット
             // レベルアップ判定（レベル0は1回クリアでレベル1へ、以降は10回クリアごとにレベル上昇）
             if (this.level === 0) {
                 this.level = 1;
@@ -472,6 +475,8 @@ phina.define('MissionManager', {
         // 未達成なら残りターンを消費
         this.remainingTurns--;
         if (this.remainingTurns <= 0) {
+            this.consecutiveFailCount++;
+
             // 失敗：レベルに応じてお邪魔猫の数を決定
             var level = this.getLevel(),
                 obstacleCount = 1;
@@ -495,14 +500,28 @@ phina.define('MissionManager', {
                 obstacleCount = 5;
             }
 
+            // 連続失敗ペナルティ加算（3回連続で+1、4回連続で+2...）
+            var penalty = this.getPenaltyCount();
+            obstacleCount += penalty;
+
             this.nextMission();
             return {
                 status: 'failed',
-                obstacleCount: obstacleCount
+                obstacleCount: obstacleCount,
+                penaltyCount: penalty
             };
         }
 
         return { status: 'ongoing' };
+    },
+
+    getPenaltyCount: function () {
+        return Math.max(0, this.consecutiveFailCount - 2);
+    },
+
+    // 次にこのお題を失敗したときに加算される連続失敗ペナルティ数（予告表示用）
+    getNextPenaltyCount: function () {
+        return Math.max(0, this.consecutiveFailCount - 1);
     },
 
     getLevel: function () {

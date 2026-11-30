@@ -309,7 +309,16 @@ phina.define('MainScene', {
             fontSize: 10,
             fill: GameConfig.COLORS.TEXT_SUB,
         }).addChildTo(this.missionPanel)
-            .setPosition(0, 128);
+            .setPosition(0, 122);
+
+        // 連続失敗ペナルティ表示
+        this.missionPenaltyLabel = Label({
+            text: '',
+            fontSize: 8.5,
+            fontWeight: 'bold',
+            fill: '#e03131',
+        }).addChildTo(this.missionPanel)
+            .setPosition(0, 140);
     },
 
     // お題パネルの表示内容を最新化
@@ -370,6 +379,11 @@ phina.define('MainScene', {
         var turns = this.missionManager.remainingTurns;
         this.missionTurnLabel.text = '⏳ 残り ' + turns + ' ターン';
         this.missionTurnLabel.fill = (turns <= 1) ? '#e03131' : GameConfig.COLORS.TEXT_MAIN;
+
+        var nextPenalty = this.missionManager.getNextPenaltyCount();
+        this.missionPenaltyLabel.text = (nextPenalty > 0)
+            ? '連続失敗ペナルティ中！お邪魔+' + nextPenalty
+            : '';
     },
 
     // スコア表示の更新とポンッと跳ねるアニメーション
