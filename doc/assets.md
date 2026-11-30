@@ -31,7 +31,12 @@
 | difficuly.mp3 | OpenTracks | https://opentracks.com/bgm/detail/15790/download |
 | game.mp3 | OpenTracks | https://opentracks.com/bgm/detail/15804/download |
 
-権利表記
-| サイト | 権利表記必要か |
-|:-|:-:|
-| OpenTracks | 基本不要。作者によって設定されている可能性あり。 |
+### 権利表記
+| サイト | 権利表記必要か | URL |
+|:-|:-:|:-|
+| OpenTracks | 基本不要。作者によって設定されている可能性あり。 | https://opentracks.com/bgm |
+| こんとどぅふぇ | 不要 | https://conte-de-fees.com/ |
+| 無料効果音で遊ぼう！ | 任意 | https://taira-komori.net/ |
+| 効果音ラボ | 任意 | https://soundeffect-lab.info/ |
+| pixaboy(meow) | 任意 | https://pixabay.com/ |
+| pocketsound | 必須 | https://pocket-se.info/ |
