@@ -472,19 +472,23 @@ phina.define('MissionManager', {
         // 未達成なら残りターンを消費
         this.remainingTurns--;
         if (this.remainingTurns <= 0) {
-            // 失敗：これまでクリアしたお題数に応じてお邪魔猫の数を決定
-            var obstacleCount = 1;
+            // 失敗：レベルに応じてお邪魔猫の数を決定
+            var level = this.getLevel(),
+                obstacleCount = 1;
 
-            if (this.clearedCount < 10) {
+            if (level == 0) {
+                obstacleCount = 0;
+            }
+            else if (level == 1) {
                 obstacleCount = 1;
             }
-            else if (this.clearedCount < 20) {
+            else if (level == 2) {
                 obstacleCount = 2;
             }
-            else if (this.clearedCount < 30) {
+            else if (level == 3) {
                 obstacleCount = 3;
             }
-            else if (this.clearedCount < 40) {
+            else if (level == 4) {
                 obstacleCount = 4;
             }
             else {

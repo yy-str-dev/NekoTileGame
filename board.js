@@ -369,7 +369,7 @@ phina.define('Board', {
     },
 
     // お邪魔猫を空きマスへランダムに追加
-    spawnObstacleCats: function (count) {
+    spawnObstacleCats: function (count, level) {
         var emptyCells = [];
         for (var y = 0; y < this.gridCount; y++) {
             for (var x = 0; x < this.gridCount; x++) {
@@ -390,8 +390,28 @@ phina.define('Board', {
         var spawnNum = Math.min(count, emptyCells.length);
         for (var k = 0; k < spawnNum; k++) {
             var cell = emptyCells[k];
-            // 個別に 1〜3 ターンで消えるお邪魔猫を生成
-            var turns = 1 + Math.floor(Math.random() * 3);
+            var turns;
+            // レベルに応じて個別に 1〜5 ターンで消えるお邪魔猫を生成
+            if (level <= 1) {
+                turns = 1;
+            }
+            else if (level == 2) {
+                // 1～2
+                turns = 1 + Math.floor(Math.random() * 2);
+            }
+            else if (level == 3) {
+                // 1～3
+                turns = 1 + Math.floor(Math.random() * 3);
+            }
+            else if (level == 4) {
+                // 2～4
+                turns = 2 + Math.floor(Math.random() * 3);
+            }
+            else {
+                // 3～5
+                turns = 3 + Math.floor(Math.random() * 3);
+            }
+
             var obstacle = ObstacleCat(turns).addChildTo(this.pieceLayer);
             var pos = this.getCellLocalPos(cell.x, cell.y);
             obstacle.setPosition(pos.x, pos.y);

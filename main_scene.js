@@ -716,7 +716,7 @@ phina.define('MainScene', {
                         self.showFloatingText('🎯 お題達成!!', 415, 130, '#2b8a3e');
                         MySoundManager.playSE("SE-mission_clear");
                     } else if (missionResult.status === 'failed') {
-                        var spawned = self.board.spawnObstacleCats(missionResult.obstacleCount);
+                        var spawned = self.board.spawnObstacleCats(missionResult.obstacleCount, self.missionManager.getLevel());
                         if (spawned > 0) {
                             self.showFloatingText('🚫お邪魔ブロック ×' + spawned, self.board.x, self.board.y - 70, '#e03131');
                             for (var i = 0; i < spawned; i++) {
