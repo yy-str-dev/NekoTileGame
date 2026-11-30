@@ -325,3 +325,23 @@ flowchart TD
 | **ベリーハード** | レベル 5 | 設定値は `config.js` の `DIFFICULTIES` で調整可能 |
 
 - **レベル管理**: `MissionManager` はお題クリア数とは独立した変数 `level`（初期値 `startLevel`）で現在レベルを管理します。レベル0は1回クリアでレベル1へ進み、以降は10回クリアごとに最大レベル5まで上昇します。リトライ時は選択中の難易度の `startLevel` にリセットされます。
+
+---
+
+## 9. 画面遷移
+
+```mermaid
+flowchart TD
+    Boot["ゲーム起動 (NekoTile.html)"] --> Difficulty["難易度選択 (DifficultyScene)"]
+    Difficulty --> Main["ゲームメイン (MainScene)"]
+    Main -->|詰み判定| Result["リザルト (ゲームオーバーモーダル)"]
+    Result -->|もう一度あそぶ| Main
+    Result -->|難易度選択へ| Difficulty
+```
+
+- **ゲーム起動 → 難易度選択**: 「ゲームを起動する」ボタン押下後、Canvas を表示して `DifficultyScene` へ遷移します。
+- **難易度選択 → ゲームメイン**: いずれかの難易度を選択すると、`startLevel` を引き継いで `MainScene` を開始します。
+- **ゲームメイン → リザルト**: 詰み（ゲームオーバー）になるとリザルトモーダルを表示します。
+- **リザルトからの遷移**:
+  - **もう一度あそぶ**: 同じ難易度のまま `MainScene` をリスタートします。
+  - **難易度選択へ**: `DifficultyScene` に戻って難易度を選び直します。

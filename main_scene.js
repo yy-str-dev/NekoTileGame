@@ -462,7 +462,7 @@ phina.define('MainScene', {
         // ダイアログベース枠
         var dialog = RectangleShape({
             width: 350,
-            height: 300,
+            height: 336,
             fill: '#ffffff',
             stroke: '#d8b982',
             strokeWidth: 4,
@@ -488,7 +488,7 @@ phina.define('MainScene', {
             fontWeight: 'bold',
             fill: '#5c4838',
         }).addChildTo(dialog)
-            .setPosition(0, -95);
+            .setPosition(0, -115);
 
         // 新記録判定
         var isNewBest = (this.scoreManager.currentScore >= this.scoreManager.highScore && this.scoreManager.currentScore > 0);
@@ -499,7 +499,7 @@ phina.define('MainScene', {
                 fontWeight: 'bold',
                 fill: '#e67332',
             }).addChildTo(dialog)
-                .setPosition(0, -60);
+                .setPosition(0, -82);
         }
 
         // 今回のスコアラベル
@@ -509,7 +509,7 @@ phina.define('MainScene', {
             fontWeight: 'bold',
             fill: '#8e796c',
         }).addChildTo(dialog)
-            .setPosition(0, -25);
+            .setPosition(0, -45);
 
         Label({
             text: this.scoreManager.currentScore.toString(),
@@ -517,7 +517,7 @@ phina.define('MainScene', {
             fontWeight: 'bold',
             fill: '#e67332',
         }).addChildTo(dialog)
-            .setPosition(0, 5);
+            .setPosition(0, -15);
 
         // ハイスコアラベル
         Label({
@@ -526,20 +526,20 @@ phina.define('MainScene', {
             fontWeight: 'bold',
             fill: '#5c4838',
         }).addChildTo(dialog)
-            .setPosition(0, 45);
+            .setPosition(0, 22);
 
         // 「もう一度あそぶ」リトライボタン
         var retryBtn = RectangleShape({
             width: 190,
-            height: 44,
+            height: 42,
             fill: '#e67332',
             stroke: '#c85a1c',
             strokeWidth: 2,
-            cornerRadius: 22,
+            cornerRadius: 21,
             shadow: 'rgba(230, 115, 50, 0.4)',
             shadowBlur: 8,
         }).addChildTo(dialog)
-            .setPosition(0, 95);
+            .setPosition(0, 74);
 
         Label({
             text: 'もう一度あそぶ 🐾',
@@ -555,6 +555,31 @@ phina.define('MainScene', {
             self.restartGame();
             MySoundManager.playSE("SE-ok_button");
             MySoundManager.playBGMFromHead("BGM-game");
+        });
+
+        // 「難易度選択へ」ボタン
+        var difficultyBtn = RectangleShape({
+            width: 190,
+            height: 38,
+            fill: '#8e796c',
+            stroke: '#5c4838',
+            strokeWidth: 2,
+            cornerRadius: 19,
+        }).addChildTo(dialog)
+            .setPosition(0, 126);
+
+        Label({
+            text: '難易度選択へ',
+            fontSize: 14,
+            fontWeight: 'bold',
+            fill: '#ffffff',
+        }).addChildTo(difficultyBtn);
+
+        difficultyBtn.setInteractive(true);
+        difficultyBtn.on('pointstart', function () {
+            MySoundManager.playSE("SE-ok_button");
+            MySoundManager.stopBGM();
+            self.exit('difficulty');
         });
     },
 
