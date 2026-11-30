@@ -75,7 +75,18 @@ var click_handler = function () {
         // アプリケーション生成
         var app = GameApp({
             query: '#canvas',
-            startLabel: 'main', // メインシーンから開始
+            startLabel: 'difficulty', // 難易度選択シーンから開始
+            scenes: [
+                {
+                    className: 'DifficultyScene',
+                    label: 'difficulty',
+                    nextLabel: 'main',
+                },
+                {
+                    className: 'MainScene',
+                    label: 'main',
+                },
+            ],
             width: GameConfig.SCREEN_WIDTH,
             height: GameConfig.SCREEN_HEIGHT,
             fps: 60,

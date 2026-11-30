@@ -307,5 +307,21 @@ flowchart TD
 ### 7.2. BGM一覧
 | ID | ファイル名 | 再生タイミング |
 |:-|:-|:-|
+| BGM-difficulty | difficulty.mp3 | 難易度選択 |
 | BGM-game | game.mp3 | パズル中 |
 | BGM-gameover | gameover.mp3 | リザルト |
+
+---
+
+## 8. 難易度選択仕様
+
+- **選択画面**: ゲーム起動後、`phina.js` の Canvas 内の `DifficultyScene`（`difficulty_scene.js`）で難易度を選択してから `MainScene` へ遷移します。
+- **効果**: 選択した難易度に応じて `MissionManager` の開始お題レベル（`startLevel`）が設定されます。
+
+| 難易度 | 開始レベル (`startLevel`) | 備考 |
+| :--- | :--- | :--- |
+| **ふつう** | レベル 0 | チュートリアルお題から開始 |
+| **ベテラン** | レベル 3 | 設定値は `config.js` の `DIFFICULTIES` で調整可能 |
+| **ベリーハード** | レベル 5 | 設定値は `config.js` の `DIFFICULTIES` で調整可能 |
+
+- **レベル管理**: `MissionManager` はお題クリア数とは独立した変数 `level`（初期値 `startLevel`）で現在レベルを管理します。レベル0は1回クリアでレベル1へ進み、以降は10回クリアごとに最大レベル5まで上昇します。リトライ時は選択中の難易度の `startLevel` にリセットされます。

@@ -384,9 +384,11 @@ const MISSION_DEFINITIONS = [
 phina.define('MissionManager', {
     superClass: 'DisplayElement',
 
-    init: function () {
+    init: function (startLevel) {
         this.superInit();
 
+        this.startLevel = (startLevel !== undefined) ? startLevel : 0;
+        this.level = this.startLevel;
         this.clearedCount = 0;
         this.currentMission = null;
         this.progress = 0;
@@ -396,7 +398,11 @@ phina.define('MissionManager', {
     },
 
     // 状態を初期化して最初のお題をセット
-    reset: function () {
+    reset: function (startLevel) {
+        if (startLevel !== undefined) {
+            this.startLevel = startLevel;
+        }
+        this.level = this.startLevel;
         this.clearedCount = 0;
         this.currentMission = null;
         this.nextMission();
@@ -450,6 +456,12 @@ phina.define('MissionManager', {
         // 達成チェック
         if (this.progress >= m.target) {
             this.clearedCount++;
+            // レベルアップ判定（レベル0は1回クリアでレベル1へ、以降は10回クリアごとにレベル上昇）
+            if (this.level === 0) {
+                this.level = 1;
+            } else if (this.clearedCount % 10 === 0 && this.level < 5) {
+                this.level++;
+            }
             this.nextMission();
             return {
                 status: 'cleared',
@@ -490,22 +502,6 @@ phina.define('MissionManager', {
     },
 
     getLevel: function () {
-        if (this.clearedCount == 0) {
-            return 0;
-        }
-        else if (this.clearedCount < 10) {
-            return 1;
-        }
-        else if (this.clearedCount < 20) {
-            return 2;
-        }
-        else if (this.clearedCount < 30) {
-            return 3;
-        }
-        else if (this.clearedCount < 40) {
-            return 4;
-        }
-
-        return 5;
+        return this.level;
     }
 });

@@ -22,6 +22,7 @@
 | mission_clear.mp3 | こんとどぅふぇ | https://conte-de-fees.com/se/style/cute |
 | mission_fail.mp3 | こんとどぅふぇ | https://conte-de-fees.com/se/style/cute |
 | gameover.mp3 | こんとどぅふぇ | https://conte-de-fees.com/se/style/cute |
+| ok_button.mp3 | こんとどぅふぇ | https://conte-de-fees.com/se/style/cute |
 
 ### BGM
 

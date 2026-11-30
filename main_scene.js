@@ -2,7 +2,7 @@
 phina.define('MainScene', {
     superClass: 'DisplayScene',
 
-    init: function () {
+    init: function (options) {
         this.superInit({
             width: GameConfig.SCREEN_WIDTH,
             height: GameConfig.SCREEN_HEIGHT,
@@ -11,11 +11,14 @@ phina.define('MainScene', {
         // 背景色を設定
         this.backgroundColor = GameConfig.COLORS.BG;
 
+        // 選択された難易度（未指定時はデフォルト「ふつう」）
+        this.difficulty = (options && options.difficulty) ? options.difficulty : GameConfig.DIFFICULTIES[0];
+
         // スコア管理
         this.scoreManager = ScoreManager().addChildTo(this);
 
-        // お題管理
-        this.missionManager = MissionManager().addChildTo(this);
+        // お題管理（難易度の開始レベルを渡す）
+        this.missionManager = MissionManager(this.difficulty.startLevel).addChildTo(this);
 
         // ゲーム状態管理
         this.draggingPiece = null;
@@ -569,8 +572,8 @@ phina.define('MainScene', {
         this.pieceStock.replenishAll();
         MySoundManager.playSE("SE-neko_spawn");
 
-        // 3.5 お題状態をリセット
-        this.missionManager.reset();
+        // 3.5 お題状態をリセット（選択した難易度の開始レベルに戻す）
+        this.missionManager.reset(this.difficulty.startLevel);
         this.updateMissionDisplay();
 
         // 4. ゲームオーバーフラグ解除

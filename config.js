@@ -20,6 +20,13 @@ GameConfig = {
     SLOT_WIDTH: 110,
     SLOT_HEIGHT: 86,
 
+    // 難易度設定（startLevel: MissionManager の開始レベル）
+    DIFFICULTIES: [
+        { id: 'normal', label: 'ふつう', startLevel: 0, color: '#51cf66', stroke: '#2b8a3e' },
+        { id: 'veteran', label: 'ベテラン', startLevel: 3, color: '#f59f00', stroke: '#e67700' },
+        { id: 'very_hard', label: 'ベリーハード', startLevel: 5, color: '#ff6b6b', stroke: '#e03131' },
+    ],
+
     // カラーパレット
     COLORS: {
         BG: '#dff0ea',               // 全体背景（やさしいミントブルー）
