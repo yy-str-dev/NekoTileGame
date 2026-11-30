@@ -131,7 +131,7 @@ const MISSION_DEFINITIONS = [
         "unit": "匹",
         "id": "clear_2_i_cat_lv1",
         "target": 1,
-        "turns": 6,
+        "turns": 7,
         "level": 1,
         "title": "お座り猫を\n1匹消去する",
         "pieceIds": ["2_i_v", "2_i_h"]
@@ -141,7 +141,7 @@ const MISSION_DEFINITIONS = [
         "unit": "匹",
         "id": "clear_2_i_cat_lv2",
         "target": 2,
-        "turns": 6,
+        "turns": 7,
         "level": 2,
         "title": "お座り猫を\n2匹消去する",
         "pieceIds": ["2_i_v", "2_i_h"]
@@ -151,7 +151,7 @@ const MISSION_DEFINITIONS = [
         "unit": "匹",
         "id": "clear_3_l_cat_lv2",
         "target": 1,
-        "turns": 6,
+        "turns": 7,
         "level": 2,
         "title": "くの字猫を\n1匹消去する",
         "pieceIds": ["3_l_3", "3_l_1", "3_l_2", "3_l_0"]
@@ -161,7 +161,7 @@ const MISSION_DEFINITIONS = [
         "unit": "匹",
         "id": "clear_3_l_cat_lv3",
         "target": 2,
-        "turns": 6,
+        "turns": 7,
         "level": 3,
         "title": "くの字猫を\n2匹消去する",
         "pieceIds": ["3_l_3", "3_l_1", "3_l_2", "3_l_0"]
@@ -171,7 +171,7 @@ const MISSION_DEFINITIONS = [
         "unit": "匹",
         "id": "clear_3_i_cat_lv3",
         "target": 1,
-        "turns": 6,
+        "turns": 7,
         "level": 3,
         "title": "伸び猫を\n1匹消去する",
         "pieceIds": ["3_i_h", "3_i_v"]
@@ -179,9 +179,39 @@ const MISSION_DEFINITIONS = [
     {
         "type": "piece_id",
         "unit": "匹",
-        "id": "clear_4_l_cat_lv4",
+        "id": "clear_2_i_cat_lv4",
         "target": 1,
         "turns": 6,
+        "level": 4,
+        "title": "お座り猫を\n1匹消去する",
+        "pieceIds": ["2_i_v", "2_i_h"]
+    },
+    {
+        "type": "piece_id",
+        "unit": "匹",
+        "id": "clear_3_i_cat_lv4",
+        "target": 1,
+        "turns": 6,
+        "level": 4,
+        "title": "伸び猫を\n1匹消去する",
+        "pieceIds": ["3_i_h", "3_i_v"]
+    },
+    {
+        "type": "piece_id",
+        "unit": "匹",
+        "id": "clear_3_l_cat_lv4",
+        "target": 1,
+        "turns": 6,
+        "level": 4,
+        "title": "くの字猫を\n1匹消去する",
+        "pieceIds": ["3_l_3", "3_l_1", "3_l_2", "3_l_0"]
+    },
+    {
+        "type": "piece_id",
+        "unit": "匹",
+        "id": "clear_4_l_cat_lv4",
+        "target": 1,
+        "turns": 7,
         "level": 4,
         "title": "尻上がり猫を\n1匹消去する",
         "pieceIds": ["4_l_h0", "4_l_v1", "4_l_v2", "4_l_h2"]
@@ -190,7 +220,7 @@ const MISSION_DEFINITIONS = [
         "type": "piece_id",
         "unit": "匹",
         "id": "clear_4_j_cat_lv4",
-        "turns": 6,
+        "turns": 7,
         "target": 1,
         "level": 4,
         "title": "シャム猫を\n1匹消去する",
@@ -201,7 +231,7 @@ const MISSION_DEFINITIONS = [
         "unit": "匹",
         "id": "clear_4_s_cat_lv4",
         "target": 1,
-        "turns": 6,
+        "turns": 7,
         "level": 4,
         "title": "垂れ猫を\n1匹消去する",
         "pieceIds": ["4_s_h", "4_s_v"]
@@ -211,7 +241,7 @@ const MISSION_DEFINITIONS = [
         "unit": "匹",
         "id": "clear_4_z_cat_lv4",
         "target": 1,
-        "turns": 6,
+        "turns": 7,
         "level": 4,
         "title": "くねく猫を\n1匹消去する",
         "pieceIds": ["4_z_h", "4_z_v"]
@@ -221,7 +251,7 @@ const MISSION_DEFINITIONS = [
         "unit": "匹",
         "id": "clear_4_totsu_cat_lv4",
         "target": 1,
-        "turns": 6,
+        "turns": 7,
         "level": 4,
         "title": "おっさん猫を\n1匹消去する",
         "pieceIds": ["4_totsu_1", "4_totsu_2", "4_totsu_3", "4_totsu_4"]
@@ -231,7 +261,7 @@ const MISSION_DEFINITIONS = [
         "unit": "匹",
         "id": "clear_4_i_cat_lv4",
         "target": 1,
-        "turns": 6,
+        "turns": 7,
         "level": 4,
         "title": "長～い猫を\n1匹消去する",
         "pieceIds": ["4_i_v", "4_i_h"]
@@ -239,11 +269,41 @@ const MISSION_DEFINITIONS = [
     {
         "type": "piece_id",
         "unit": "匹",
+        "id": "clear_2_i_cat_lv5",
+        "target": 1,
+        "turns": 5,
+        "level": 5,
+        "title": "お座り猫を\n1匹消去する",
+        "pieceIds": ["2_i_v", "2_i_h"]
+    },
+    {
+        "type": "piece_id",
+        "unit": "匹",
+        "id": "clear_3_i_cat_lv5",
+        "target": 1,
+        "turns": 5,
+        "level": 5,
+        "title": "伸び猫を\n1匹消去する",
+        "pieceIds": ["3_i_h", "3_i_v"]
+    },
+    {
+        "type": "piece_id",
+        "unit": "匹",
+        "id": "clear_3_l_cat_lv5",
+        "target": 1,
+        "turns": 5,
+        "level": 5,
+        "title": "くの字猫を\n1匹消去する",
+        "pieceIds": ["3_l_3", "3_l_1", "3_l_2", "3_l_0"]
+    },
+    {
+        "type": "piece_id",
+        "unit": "匹",
         "id": "clear_4_l_cat_lv5",
-        "target": 2,
+        "target": 1,
         "turns": 6,
         "level": 5,
-        "title": "尻上がり猫を\n2匹消去する",
+        "title": "尻上がり猫を\n1匹消去する",
         "pieceIds": ["4_l_h0", "4_l_v1", "4_l_v2", "4_l_h2"]
     },
     {
@@ -251,7 +311,7 @@ const MISSION_DEFINITIONS = [
         "unit": "匹",
         "id": "clear_4_j_cat_lv5",
         "turns": 6,
-        "target": 2,
+        "target": 1,
         "level": 5,
         "title": "シャム猫を\n1匹消去する",
         "pieceIds": ["4_l_h3", "4_l_v0", "4_l_v3", "4_l_h1"]
@@ -260,40 +320,40 @@ const MISSION_DEFINITIONS = [
         "type": "piece_id",
         "unit": "匹",
         "id": "clear_4_s_cat_lv5",
-        "target": 2,
+        "target": 1,
         "turns": 6,
         "level": 5,
-        "title": "垂れ猫を\n2匹消去する",
+        "title": "垂れ猫を\n1匹消去する",
         "pieceIds": ["4_s_h", "4_s_v"]
     },
     {
         "type": "piece_id",
         "unit": "匹",
         "id": "clear_4_z_cat_lv5",
-        "target": 2,
+        "target": 1,
         "turns": 6,
         "level": 5,
-        "title": "くねく猫を\n2匹消去する",
+        "title": "くねく猫を\n1匹消去する",
         "pieceIds": ["4_z_h", "4_z_v"]
     },
     {
         "type": "piece_id",
         "unit": "匹",
         "id": "clear_4_totsu_cat_lv5",
-        "target": 2,
+        "target": 1,
         "turns": 6,
         "level": 5,
-        "title": "おっさん猫を\n2匹消去する",
+        "title": "おっさん猫を\n1匹消去する",
         "pieceIds": ["4_totsu_1", "4_totsu_2", "4_totsu_3", "4_totsu_4"]
     },
     {
         "type": "piece_id",
         "unit": "匹",
         "id": "clear_4_i_cat_lv5",
-        "target": 2,
+        "target": 1,
         "turns": 6,
         "level": 5,
-        "title": "長～い猫を\n2匹消去する",
+        "title": "長～い猫を\n1匹消去する",
         "pieceIds": ["4_i_v", "4_i_h"]
     },
     {
