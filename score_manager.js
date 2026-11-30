@@ -2,7 +2,7 @@
 phina.define('ScoreManager', {
     superClass: 'DisplayElement',
 
-    init: function() {
+    init: function () {
         this.superInit();
 
         this.currentScore = 0;
@@ -10,7 +10,7 @@ phina.define('ScoreManager', {
     },
 
     // ピース配置時の加点
-    addPlaceScore: function(blockCount) {
+    addPlaceScore: function (blockCount) {
         var points = blockCount * 10;
         this.currentScore += points;
         this.checkHighScore();
@@ -18,7 +18,7 @@ phina.define('ScoreManager', {
     },
 
     // ライン消去＆猫消去時の加点
-    addClearScore: function(lineCount, totalClearedBlocks, catCount) {
+    addClearScore: function (lineCount, totalClearedBlocks, catCount) {
         // ライン数基本点 (1列: 100, 2列: 300, 3列: 600, 4列以上: 1000)
         var lineBonus = 0;
         if (lineCount === 1) lineBonus = 100;
@@ -39,8 +39,15 @@ phina.define('ScoreManager', {
         return total;
     },
 
+    addMissionScore: function (level) {
+        var points = [500, 800, 1000, 1500, 2000];
+
+        this.currentScore += points[Math.max(0, Math.min(level, points.length - 1))];
+        this.checkHighScore();
+    },
+
     // ハイスコア判定と更新
-    checkHighScore: function() {
+    checkHighScore: function () {
         if (this.currentScore > this.highScore) {
             this.highScore = this.currentScore;
             this.saveHighScore(this.highScore);
@@ -50,7 +57,7 @@ phina.define('ScoreManager', {
     },
 
     // ハイスコアの読み込み (localStorage)
-    loadHighScore: function() {
+    loadHighScore: function () {
         try {
             var val = localStorage.getItem('NekoTile_HighScore');
             return val ? parseInt(val, 10) : 0;
@@ -60,14 +67,14 @@ phina.define('ScoreManager', {
     },
 
     // ハイスコアの保存 (localStorage)
-    saveHighScore: function(score) {
+    saveHighScore: function (score) {
         try {
             localStorage.setItem('NekoTile_HighScore', score.toString());
         } catch (e) {
         }
     },
 
-    resetScore: function() {
+    resetScore: function () {
         this.currentScore = 0;
     }
 });

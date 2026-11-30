@@ -1122,6 +1122,8 @@ phina.define('MainScene', {
                     var missionResult = self.missionManager.onTurnEnd(clearResult);
                     if (missionResult.status === 'cleared') {
                         self.showFloatingText('🎯 お題達成!!', 415, 130, '#2b8a3e');
+                        self.scoreManager.addMissionScore(self.missionManager.getLevel());
+                        self.updateScoreDisplay();
                         MySoundManager.playSE("SE-mission_clear");
                     } else if (missionResult.status === 'failed') {
                         var spawned = self.board.spawnObstacleCats(missionResult.obstacleCount, self.missionManager.getLevel());
