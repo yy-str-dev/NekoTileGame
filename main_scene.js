@@ -26,6 +26,7 @@ phina.define('MainScene', {
         this.isClearing = false;
         this.isGameOver = false;
         this.isConfigOpen = false;
+        this.isConfirmDialogOpen = false;
 
         // 1. ヘッダーUI（タイトル・スコア）を描画
         this.createHeader();
@@ -711,6 +712,10 @@ phina.define('MainScene', {
 
         restartBtn.setInteractive(true);
         restartBtn.on('pointstart', function () {
+            if (self.isConfirmDialogOpen) {
+                return;
+            }
+
             MySoundManager.playSE("SE-ok_button");
             self.showConfirmDialog('最初からやり直しますか？', function () {
                 modal.remove();
@@ -740,6 +745,10 @@ phina.define('MainScene', {
 
         diffBtn.setInteractive(true);
         diffBtn.on('pointstart', function () {
+            if (self.isConfirmDialogOpen) {
+                return;
+            }
+
             MySoundManager.playSE("SE-ok_button");
             self.showConfirmDialog('難易度選択へ戻りますか？', function () {
                 modal.remove();
@@ -769,6 +778,10 @@ phina.define('MainScene', {
 
         closeBtn.setInteractive(true);
         closeBtn.on('pointstart', function () {
+            if (self.isConfirmDialogOpen) {
+                return;
+            }
+
             MySoundManager.playSE("SE-ok_button");
             modal.remove();
             self.isConfigOpen = false;
@@ -856,19 +869,25 @@ phina.define('MainScene', {
         };
 
         var isSliding = false;
+        var self = this;
         hitArea.setInteractive(true);
         hitArea.on('pointstart', function (e) {
+            if (self.isConfirmDialogOpen) return; // 確認ダイアログ中はスライダー開始をブロック
             isSliding = true;
             updateFromPointer(e);
         });
-
-        var self = this;
         var onMove = function (e) {
             if (!modal.parent) return;
+            if (self.isConfirmDialogOpen) return; // 確認ダイアログ表示中はスライダー操作をブロック
             if (isSliding) updateFromPointer(e);
         };
         var onEnd = function () {
             if (!modal.parent) return;
+            if (self.isConfirmDialogOpen) {
+                // 確認ダイアログ表示中はスライダーをリセット
+                isSliding = false;
+                return;
+            }
             if (isSliding) {
                 isSliding = false;
                 if (onRelease) onRelease();
@@ -884,15 +903,23 @@ phina.define('MainScene', {
 
     // 確認ダイアログの表示
     showConfirmDialog: function (message, onYes) {
-        var confirmModal = DisplayElement().addChildTo(this.modalLayer);
-
-        var overlay = RectangleShape({
+        var self = this;
+        // confirmModalを全画面インタラクティブなRectangleShapeにすることで
+        // remove()が確実に動作し、背後のスライダー操作もブロックする
+        self.isConfirmDialogOpen = true;
+        var confirmModal = RectangleShape({
             width: GameConfig.SCREEN_WIDTH,
             height: GameConfig.SCREEN_HEIGHT,
             fill: 'rgba(0, 0, 0, 0.5)',
-        }).addChildTo(confirmModal)
+            stroke: null,
+        }).addChildTo(this.modalLayer)
             .setPosition(GameConfig.SCREEN_WIDTH / 2, GameConfig.SCREEN_HEIGHT / 2);
-        overlay.setInteractive(true);
+        confirmModal.setInteractive(true);
+
+        var closeConfirm = function () {
+            self.isConfirmDialogOpen = false;
+            if (confirmModal.parent) confirmModal.remove();
+        };
 
         var box = RectangleShape({
             width: 300,
@@ -904,7 +931,7 @@ phina.define('MainScene', {
             shadow: 'rgba(0,0,0,0.3)',
             shadowBlur: 12,
         }).addChildTo(confirmModal)
-            .setPosition(GameConfig.SCREEN_WIDTH / 2, GameConfig.SCREEN_HEIGHT / 2);
+            .setPosition(0, 0);
 
         Label({
             text: message,
@@ -935,7 +962,7 @@ phina.define('MainScene', {
         yesBtn.setInteractive(true);
         yesBtn.on('pointstart', function () {
             MySoundManager.playSE("SE-ok_button");
-            confirmModal.remove();
+            closeConfirm();
             if (onYes) onYes();
         });
 
@@ -960,7 +987,7 @@ phina.define('MainScene', {
         noBtn.setInteractive(true);
         noBtn.on('pointstart', function () {
             MySoundManager.playSE("SE-ok_button");
-            confirmModal.remove();
+            closeConfirm();
         });
     },
 
