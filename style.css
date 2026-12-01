@@ -69,7 +69,7 @@ canvas {
     margin-bottom: 28px;
 }
 
-.start-btn {
+button {
     background: linear-gradient(135deg, #f5a623, #e67332);
     color: white;
     font-size: 18px;
@@ -82,13 +82,35 @@ canvas {
     transition: transform 0.15s, box-shadow 0.15s;
 }
 
-.start-btn:hover {
+button {
+    margin-top: 10px;
+}
+
+button:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 16px rgba(230, 115, 50, 0.5);
 }
 
-.start-btn:active {
+button:active {
     transform: translateY(1px);
+}
+
+button.guide_btn {
+    background: linear-gradient(135deg, #43efd2, #33b8a2);
+    box-shadow: 0 6px 16px rgba(36, 167, 145, 0.4);
+}
+
+button.guide_btn:hover {
+    box-shadow: 0 6px 16px rgba(36, 167, 145, 0.5);
+}
+
+button.credit_btn {
+    background: linear-gradient(135deg, #c9c9c9, #929292);
+    box-shadow: 0 6px 16px rgba(118, 118, 118, 0.4);
+}
+
+button.credit_btn:hover {
+    box-shadow: 0 6px 16px rgba(118, 118, 118, 0.5);
 }
 
 #message {

@@ -105,4 +105,18 @@ window.onload = () => {
     if (launchBtn) {
         launchBtn.addEventListener("click", click_handler);
     }
+
+    var guideBtn = document.getElementById("game_guide");
+    if (guideBtn) {
+        guideBtn.addEventListener("click", () => {
+            window.open("./guide.html", "NekoTileGuide");
+        });
+    }
+
+    var creditBtn = document.getElementById("game_credit");
+    if (creditBtn) {
+        creditBtn.addEventListener("click", () => {
+            window.open("./credits.html", "NekoTileCredit");
+        });
+    }
 };
