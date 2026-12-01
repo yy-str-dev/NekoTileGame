@@ -93,6 +93,28 @@
     .back-link a:hover {
       text-decoration: underline;
     }
+
+    /* 横並び用コンテナ */
+    .image-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      /* 3等分で横並び */
+      gap: 1rem;
+      /* 画像同士の間隔 */
+      margin: 1rem 0 1.25rem;
+    }
+
+    .image-row figure {
+      margin: 0;
+      /* 親の .image-row 側で余白管理するためリセット */
+    }
+
+    /* 画面幅が 600px 以下（スマホなど）になったら縦1列に戻す */
+    @media (max-width: 600px) {
+      .image-row {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 
@@ -105,18 +127,20 @@
     <section>
       <h2>1. ゲームの目的</h2>
       <p>猫をはめて、揃えて、ハイスコアを目指そう！</p>
-      <figure>
-        <img src="image/guide/1.png" alt="ゲーム画面の説明画像1">
-        <figcaption>猫をはめて...</figcaption>
-      </figure>
-      <figure>
-        <img src="image/guide/2.png" alt="ゲーム画面の説明画像2">
-        <figcaption>列を揃えたら消去！スコアアップ！</figcaption>
-      </figure>
-      <figure>
-        <img src="image/guide/3.png" alt="ゲーム画面の説明画像3">
-        <figcaption>手元の猫が置けなくなったらゲームオーバー...</figcaption>
-      </figure>
+      <div class="image-row">
+        <figure>
+          <img src="image/guide/1.png" alt="ゲーム画面の説明画像1">
+          <figcaption>猫をはめて...</figcaption>
+        </figure>
+        <figure>
+          <img src="image/guide/2.png" alt="ゲーム画面の説明画像2">
+          <figcaption>列を揃えたら消去！スコアアップ！</figcaption>
+        </figure>
+        <figure>
+          <img src="image/guide/3.png" alt="ゲーム画面の説明画像3">
+          <figcaption>手元の猫が置けなくなったらゲームオーバー...</figcaption>
+        </figure>
+      </div>
     </section>
 
     <!-- セクション2：基本操作 -->
