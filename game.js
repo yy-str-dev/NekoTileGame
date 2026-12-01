@@ -3,8 +3,8 @@ class _SoundManager {
     audio_list = {};
 
     current_bgm = null;
-    bgm_volume = 1.0;
-    se_volume = 1.0;
+    bgm_volume = 0.5;
+    se_volume = 0.5;
 
     constructor() {
         if (!_SoundManager._instance) {
