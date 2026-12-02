@@ -47,7 +47,8 @@ canvas {
     height: 100%;
     padding: 16px;
     text-align: center;
-    background: rgba(223, 240, 234, 0.95);
+    /* background: rgba(223, 240, 234, 0.95); */
+    background-image: url(image/title.png);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -80,6 +81,10 @@ button {
     cursor: pointer;
     box-shadow: 0 4px 12px rgba(230, 115, 50, 0.4);
     transition: transform 0.15s, box-shadow 0.15s;
+}
+
+button:first-child {
+    margin-top: 200px;
 }
 
 button {
