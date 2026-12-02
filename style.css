@@ -47,8 +47,8 @@ canvas {
     height: 100%;
     padding: 16px;
     text-align: center;
-    /* background: rgba(223, 240, 234, 0.95); */
     background-image: url(image/title.png);
+    background-size: contain;
     display: flex;
     flex-direction: column;
     justify-content: center;
