@@ -61,6 +61,10 @@ const SOUNDS = {
     "BGM-game": "bgm/game.mp3"
 };
 
+var openGuide = function () {
+    window.open("./guide.html", "NekoTileGuide");
+};
+
 var click_handler = function () {
     var container = document.getElementById("container");
     if (container) {
@@ -68,6 +72,11 @@ var click_handler = function () {
     }
 
     document.getElementById("canvas").style.display = "block";
+
+    var inGameGuideBtn = document.getElementById("in_game_guide");
+    if (inGameGuideBtn) {
+        inGameGuideBtn.style.display = "block";
+    }
 
     MySoundManager.loadAssets(SOUNDS);
 
@@ -108,9 +117,12 @@ window.onload = () => {
 
     var guideBtn = document.getElementById("game_guide");
     if (guideBtn) {
-        guideBtn.addEventListener("click", () => {
-            window.open("./guide.html", "NekoTileGuide");
-        });
+        guideBtn.addEventListener("click", openGuide);
+    }
+
+    var inGameGuideBtn = document.getElementById("in_game_guide");
+    if (inGameGuideBtn) {
+        inGameGuideBtn.addEventListener("click", openGuide);
     }
 
     var creditBtn = document.getElementById("game_credit");

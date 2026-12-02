@@ -123,3 +123,28 @@ button.credit_btn:hover {
     font-size: clamp(10px, min(2.5vw, 2.5dvh), 12px);
     color: #8e796c;
 }
+
+.in_game_guide_btn {
+    position: fixed;
+    top: 20px;
+    left: calc(50% + 50vh + 16px);
+    margin-top: 0;
+    z-index: 20;
+    white-space: nowrap;
+}
+
+@media (max-aspect-ratio: 6/5) {
+    .in_game_guide_btn {
+        left: auto;
+        right: 12px;
+        top: 12px;
+    }
+}
+
+@media (max-aspect-ratio: 1/1) {
+    .in_game_guide_btn {
+        left: auto;
+        right: 16px;
+        top: calc(50% + 50vw + 12px);
+    }
+}
